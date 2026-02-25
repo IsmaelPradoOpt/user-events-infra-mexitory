@@ -1,14 +1,39 @@
-# Welcome to your CDK TypeScript project
+# Mexitory - Infraestructura de Eventos de Usuario
 
-This is a blank project for CDK development with TypeScript.
+## Descripción General
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+Este repositorio define la infraestructura en DynamoDB utilizada para capturar eventos de interacción de los usuarios en **Mexitory**.
 
-## Useful commands
+El propósito de esta tabla es habilitar:
 
-* `npm run build`   compile typescript to js
-* `npm run watch`   watch for changes and compile
-* `npm run test`    perform the jest unit tests
-* `npx cdk deploy`  deploy this stack to your default AWS account/region
-* `npx cdk diff`    compare deployed stack with current state
-* `npx cdk synth`   emits the synthesized CloudFormation template
+- Análisis de comportamiento
+- Recomendaciones personalizadas
+- Perfilado de intereses
+- Estrategias futuras de ranking basadas en ML
+
+---
+
+## Arquitectura
+
+El sistema de tracking de interacciones se implementa utilizando **Amazon DynamoDB**.
+
+📄 Documentación detallada de arquitectura:  
+👉 [Documentación de Infraestructura de Eventos](docs/user-events-infra-documentation.md)
+
+El diseño permite:
+
+- Almacenamiento basado en eventos (sin pérdida por agregación)
+- Escalabilidad horizontal automática
+- Múltiples patrones de acceso mediante GSIs
+- Capacidad de análisis a largo plazo
+- Gestión del ciclo de vida de datos mediante TTL
+
+---
+
+## Infraestructura
+
+La infraestructura está definida usando AWS CDK con TypeScript.
+
+Archivo principal del stack:
+
+=> [lib/user-events-infra-stack.ts](lib/user-events-infra-stack.ts)
